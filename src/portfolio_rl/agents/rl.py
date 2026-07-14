@@ -35,6 +35,16 @@ def make_portfolio_env(
     return PortfolioEnv(returns, lookback=lookback, cost_rate=cost_rate, seed=seed)
 
 
+def _resolve_device() -> str:
+    """Prefer CUDA when available (Kaggle T4, RTX 3090, etc.), else CPU."""
+    import os
+
+    override = os.environ.get("PORTFOLIO_RL_DEVICE")
+    if override:
+        return override
+    return "cuda" if torch.cuda.is_available() else "cpu"
+
+
 def _sb3_model(agent: str, env: PortfolioEnv, seed: int):
     agent_key = agent.lower()
     common: dict[str, Any] = {
@@ -42,7 +52,7 @@ def _sb3_model(agent: str, env: PortfolioEnv, seed: int):
         "env": env,
         "seed": seed,
         "verbose": 0,
-        "device": "cpu",
+        "device": _resolve_device(),
     }
     if agent_key == "ppo":
         from stable_baselines3 import PPO
