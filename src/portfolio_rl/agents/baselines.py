@@ -43,15 +43,24 @@ def _simplex_optimize(objective, n_assets: int, initial: np.ndarray | None = Non
 
 @dataclass
 class UniformAgent:
-    """Hold equal weights and never rebalance."""
+    """Start at 1/N and let weights drift with the market (never rebalance).
+
+    Matches the proposal's Uniform baseline: :math:`a_{t,i} = 1/M` held constant
+    at t=0 and never re-set thereafter, so weights drift with returns. Distinct
+    from :class:`RebalancedEqualWeightAgent`, which rebalances to 1/N daily.
+    """
 
     name: str = "uniform"
 
     def reset(self, n_assets: int) -> None:
-        self._weights = _equal_weights(n_assets)
+        self._initialized = False
+        self._n_assets = n_assets
 
     def select_weights(self, history: pd.DataFrame, previous_weights: np.ndarray) -> np.ndarray:
-        return self._weights
+        if not self._initialized:
+            self._initialized = True
+            return _equal_weights(self._n_assets)
+        return normalize_weights(previous_weights)
 
 
 @dataclass

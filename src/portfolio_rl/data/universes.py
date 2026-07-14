@@ -19,3 +19,12 @@ def dow30_tickers(path: Path = DOW30_MANIFEST) -> list[str]:
     manifest = load_dow30_manifest(path)
     return manifest["ticker"].astype(str).tolist()
 
+
+def load_nse_manifest(path: Path = NSE_MANIFEST) -> pd.DataFrame:
+    return pd.read_csv(path)
+
+
+def nse_tickers(path: Path = NSE_MANIFEST) -> list[str]:
+    manifest = load_nse_manifest(path)
+    return manifest["ticker"].astype(str).tolist()
+

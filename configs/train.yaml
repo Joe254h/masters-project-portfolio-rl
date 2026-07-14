@@ -1,0 +1,17 @@
+seed_base: 42
+seeds: [42, 43, 44, 45, 46]
+lookback: 60
+cost_rate: 0.001
+reward_mode: log_return
+timesteps: 5000
+max_assets: 8
+max_rows: null
+agents:
+  - ppo
+  - a2c
+  - sac
+  - ddpg
+  - td3
+  - trpo
+  - reinforce
+  - naf

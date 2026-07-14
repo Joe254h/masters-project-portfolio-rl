@@ -1,0 +1,22 @@
+seeds: [42, 43, 44]
+lookback: 60
+timesteps: 2000
+markets:
+  dow30:
+    returns_path: data/processed/dow30/returns.csv
+    cost_rate: 0.001
+    max_assets: 8
+    max_rows: null
+  nse:
+    returns_path: data/processed/nse/returns.csv
+    cost_rate: 0.005
+    max_assets: 8
+    max_rows: null
+reward_mode: log_return
+agents:
+  - ppo
+  - a2c
+  - sac
+  - ddpg
+  - td3
+  - trpo
